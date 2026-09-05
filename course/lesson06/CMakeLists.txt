@@ -1,0 +1,106 @@
+cmake_minimum_required(VERSION 3.18)
+
+project(
+    ethercat_diag_lesson06
+    VERSION 0.1
+    LANGUAGES CXX
+)
+
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_library(
+    ethercat_diag_core
+    STATIC
+    src/command_runner.cpp
+    src/master_parser.cpp
+    src/slave_parser.cpp
+)
+
+target_include_directories(
+    ethercat_diag_core
+    PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_compile_features(
+    ethercat_diag_core
+    PUBLIC
+    cxx_std_17
+)
+
+target_compile_options(
+    ethercat_diag_core
+    PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+add_executable(
+    ethercat_diag_demo
+    src/main.cpp
+)
+
+target_link_libraries(
+    ethercat_diag_demo
+    PRIVATE
+    ethercat_diag_core
+)
+
+target_compile_options(
+    ethercat_diag_demo
+    PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+enable_testing()
+
+add_executable(
+    test_master_parser
+    tests/test_master_parser.cpp
+)
+
+target_link_libraries(
+    test_master_parser
+    PRIVATE
+    ethercat_diag_core
+)
+
+target_compile_options(
+    test_master_parser
+    PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+add_test(
+    NAME master_parser
+    COMMAND test_master_parser
+)
+
+add_executable(
+    test_slave_parser
+    tests/test_slave_parser.cpp
+)
+
+target_link_libraries(
+    test_slave_parser
+    PRIVATE
+    ethercat_diag_core
+)
+
+target_compile_options(
+    test_slave_parser
+    PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
+add_test(
+    NAME slave_parser
+    COMMAND test_slave_parser
+)
